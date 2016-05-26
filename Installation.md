@@ -19,6 +19,8 @@ Only two files need to be installed: the pulldeploy binary, and its configuratio
 |pulldeploy.yaml|root:root|0644|/etc|Non-writable by all but root|
 |pulldeploy.d|root:root|0755|/etc|For client configurations|
 
+### Additional for Application Servers
+
 Like all Go daemons, the daemon should be run under [Daemonize](http://software.clapper.org/daemonize/). Sample *daemonize* command line:
 
 ```
@@ -32,7 +34,7 @@ For log rotation, PullDeploy will re-open its log file on receipt of a SIGUSR1 s
 
 Because in daemon mode PullDeploy executes commands found in its configuration files, these file must be owned by root, and must be writable only by root. If these conditions are not met, PullDeploy will refuse to execute these commands (rendering it useless).
 
-There are up to three commands that will be executed for a given client application, corresponding to three lifecycle events:
+There are up to three commands that will be executed in daemon mode for a given client application, corresponding to three lifecycle events:
 
 |Event  |Purpose    |Configured In|
 |-------|-----------|-------------|
