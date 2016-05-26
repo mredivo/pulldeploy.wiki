@@ -23,7 +23,8 @@ Like all Go daemons, the daemon should be run under [Daemonize](http://software.
 
 ```
 /path/to/daemonize -p $PIDFILE \
-  -e $LOGDIR/pulldeploy-stderr.log -o $LOGDIR/pulldeploy-stdout.log \
+  -e $LOGDIR/pulldeploy-stderr.log \
+  -o $LOGDIR/pulldeploy-stdout.log \
   /path/to/pulldeploy daemon -env=production -logfile=$LOGDIR/pulldeploy.log
 ```
 
