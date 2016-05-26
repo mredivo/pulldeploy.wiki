@@ -46,4 +46,52 @@ See below for how to specify the commands that are executed.
 
 ## Configuring PullDeploy
 
+```
+# PullDeploy Configuration file
+
+# How much to log: debug|info|warn|error
+loglevel: "info"
+
+# Which storage access method to use: "local" (for testing), "s3"
+accessmethod: "s3"
+
+storage:
+    local:
+        basedir: "/Users/me/pdrepo/"
+    s3:
+        awsregion: "us-east-1"
+        bucket: "mycompany-pulldeploy"
+        prefix: "pulldeploy"
+
+signaller:
+    pollinterval: 60    # Seconds between repository polls when not using Zookeeper
+    pollfallback: 300   # Seconds between repository polls when Zookeeper is available
+    zookeeper:
+        basenode: "/pulldeploy" # The path to the parent of all Zookeeper nodes
+        servers:                # Zookeeper servers: array of host[:port]
+            - "127.0.0.1:2181"
+
+artifacttypes:
+    tar:
+        extension: "tar"
+        extract:
+            cmd: "/usr/bin/tar"
+            args: [ "xf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+    tgz:
+        extension: "tar.gz"
+        extract:
+            cmd: "/usr/bin/tar"
+            args: [ "zxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+    tbz2:
+        extension: "tar.bz2"
+        extract:
+            cmd: "/usr/bin/tar"
+            args: [ "jxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+    rpm:
+        extension: "rpm"
+        extract:
+            cmd: ""
+            args:
+```
+
 ## Configuring Client Applications
