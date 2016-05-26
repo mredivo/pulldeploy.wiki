@@ -46,6 +46,8 @@ See below for how to specify the commands that are executed.
 
 ## Configuring PullDeploy
 
+Below is an annotated example */etc/pulldeploy.yaml*. For more information on the meanings of these values, see Principles of Operation.
+
 ```
 # PullDeploy Configuration file
 
@@ -75,17 +77,17 @@ artifacttypes:
     tar:
         extension: "tar"
         extract:
-            cmd: "/usr/bin/tar"
+            cmd: "/bin/tar"
             args: [ "xf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     tgz:
         extension: "tar.gz"
         extract:
-            cmd: "/usr/bin/tar"
+            cmd: "/bin/tar"
             args: [ "zxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     tbz2:
         extension: "tar.bz2"
         extract:
-            cmd: "/usr/bin/tar"
+            cmd: "/bin/tar"
             args: [ "jxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     rpm:
         extension: "rpm"
