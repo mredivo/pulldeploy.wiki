@@ -22,7 +22,8 @@ Only two files need to be installed: the pulldeploy binary, and its configuratio
 Like all Go daemons, the daemon should be run under [Daemonize](http://software.clapper.org/daemonize/). Sample *daemonize* command line:
 
 ```
-/path/to/daemonize -p $PIDFILE -e $LOGDIR/pulldeploy-stderr.log -o $LOGDIR/pulldeploy-stdout.log \
+/path/to/daemonize -p $PIDFILE \
+  -e $LOGDIR/pulldeploy-stderr.log -o $LOGDIR/pulldeploy-stdout.log \
   /path/to/pulldeploy daemon -env=production -logfile=$LOGDIR/pulldeploy.log
 ```
 
