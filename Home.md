@@ -7,7 +7,7 @@ deploys and releases those packages on their target hosts.
 
 * For a command line synopsis, see the [GoDoc Documentation](https://godoc.org/github.com/mredivo/pulldeploy).
 * For installation, see the [[Installation Notes|Installation]].
-* For a step-by-step walk-through, see the [[Tutorial|Tutorial]].
+* For a step-by-step walk-through of command line usage, see the [[Tutorial|Tutorial]].
 
 ## Principles of Operation
 
