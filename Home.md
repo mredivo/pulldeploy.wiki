@@ -72,3 +72,19 @@ When polling, nothing happens on the server until the current polling interval e
 When using Zookeeper, every command that affects the state of the repository is communicated to the daemons directly and immediately. (For compatibility with polling, only signals are sent, not data.)
 
 The two methods can be combined. In the configuration, a fallback polling interval can be set to back up the Zookeeper method. In the event of Zookeeper downtime, the daemon switches to the non-Zookeeper polling interval to maintain performance.
+
+### Security
+
+PullDeploy makes efforts to avoid malicious payloads.
+
+#### Administrative Mode
+
+* PullDeploy takes no actions on the local filesystem, other than to read configurations and artifacts for upload
+* Access to the repository in S3 is conditional on having valid AWS credentials
+* Uploaded artifacts are signed, using a secret that is shared with the daemon by having identical application configuration files
+
+#### Daemon Mode
+
+* When deployed artifacts are fetched, their HMAC is recalculated using the shared secret. If the calculated HMAC does not match the fetched HMAC, the artifact is not deployed
+* If the configuration file `/etc/pulldeploy.yaml` is writable by anyone other than root, none of the commands in it will be executed (rendering it incapable of extracting the app from the artifact)
+* If the application configuration files in `/etc/pulldeploy.d` are writable by anyone other than root, none of the commands in them will be executed (rendering it incapable of executing restart commands)
