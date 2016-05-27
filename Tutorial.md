@@ -144,3 +144,33 @@ Sample Application ("sample_app") Status:
     Uploaded Versions:
       1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
 ```
+
+To release the next version, follow the same process, using the next version name/number:
+
+```
+$ pulldeploy upload -app=sample_app -version=1.0.2 sample_app.tar.gz
+$ pulldeploy deploy -app=sample_app -version=1.0.2 -env=staging
+$ pulldeploy release -app=sample_app -version=1.0.2 -env=staging
+$ pulldeploy deploy -app=sample_app -version=1.0.2 -env=production
+$ pulldeploy release -app=sample_app -version=1.0.2 -env=production
+$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
+    Deploy History:
+      1.0.2 on Fri, 27 May 2016 13:29:01 PDT
+      1.0.1 on Fri, 27 May 2016 13:22:53 PDT
+    Release History:
+      1.0.2 on Fri, 27 May 2016 13:29:22 PDT
+      1.0.1 on Fri, 27 May 2016 13:23:08 PDT
+  staging:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
+    Deploy History:
+      1.0.2 on Fri, 27 May 2016 13:28:50 PDT
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Release History:
+      1.0.2 on Fri, 27 May 2016 13:29:14 PDT
+      1.0.1 on Fri, 27 May 2016 13:20:19 PDT
+    Uploaded Versions:
+      1.0.2 on Fri, 27 May 2016 13:28:29 PDT  Released: yes
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+```
