@@ -120,6 +120,7 @@ Sample Application ("sample_app") Status:
       1.0.1 on Fri, 27 May 2016 13:20:19 PDT
     Uploaded Versions:
       1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+$
 ```
 
 Version 1.0.1 of the application is now running in `staging`. Once satisfied with the operation of the application in `staging`, it can be pushed to `production` as follows:
@@ -143,6 +144,7 @@ Sample Application ("sample_app") Status:
       1.0.1 on Fri, 27 May 2016 13:20:19 PDT
     Uploaded Versions:
       1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+$
 ```
 
 To release the next version, follow the same process, using the next version name/number:
@@ -173,4 +175,51 @@ $ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
     Uploaded Versions:
       1.0.2 on Fri, 27 May 2016 13:28:29 PDT  Released: yes
       1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+$
+```
+
+If you have access to a[Zookeeper](https://zookeeper.apache.org/) installation, you can configure PullDeploy to use it. This makes the `listhosts` command available:
+
+```
+$ pulldeploy listhosts -app=sample_app -env=staging
+Registered "sample_app" hosts in "staging"
+   Host: "staging-sample_app-web-01" Version: "1.0.2"
+   Host: "staging-sample_app-web-02" Version: "1.0.2"
+2 hosts
+$
+```
+
+## Release to a Server Subset
+
+It is often desirable to release a version to a subset of your application fleet. PullDeploy supports this on the `release` command, by accepting an optional list of hostnames. The following set of commands will preview version "1.0.3" on "staging-sample_app-web-02":
+
+```
+$ pulldeploy upload -app=sample_app -version=1.0.3 sample_app.tar.gz
+$ pulldeploy deploy -app=sample_app -version=1.0.3 -env=staging
+$ pulldeploy release -app=sample_app -version=1.0.3 -env=staging staging-sample_app-web-02
+$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
+    Deploy History:
+      1.0.2 on Fri, 27 May 2016 13:29:01 PDT
+      1.0.1 on Fri, 27 May 2016 13:22:53 PDT
+    Release History:
+      1.0.2 on Fri, 27 May 2016 13:29:22 PDT
+      1.0.1 on Fri, 27 May 2016 13:23:08 PDT
+  staging:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1" Preview Version: "1.0.3"
+      Preview Hosts:
+        staging-sample_app-web-02
+    Deploy History:
+      1.0.3 on Fri, 27 May 2016 13:49:04 PDT
+      1.0.2 on Fri, 27 May 2016 13:28:50 PDT
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Release History:
+      1.0.2 on Fri, 27 May 2016 13:29:14 PDT
+      1.0.1 on Fri, 27 May 2016 13:20:19 PDT
+    Uploaded Versions:
+      1.0.3 on Fri, 27 May 2016 13:48:53 PDT  Released: yes
+      1.0.2 on Fri, 27 May 2016 13:28:29 PDT  Released: yes
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+$
 ```
