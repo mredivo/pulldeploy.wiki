@@ -2,7 +2,7 @@
 
 ## -h, help [<command>]
 
-## -v version
+## -v, version
 
 ## initrepo
 
