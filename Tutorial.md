@@ -12,7 +12,7 @@ Applications are known to PullDeploy by the name of their client application con
 
 ```
 description: "Sample Application"
-secret: "2fe52f3a6b4cff75495c8b1575d6d274" # Used to generate an HMAC of the artifact
+secret: "2fe52f3a6b4cff75495c8b1575d6d274" # Used to generate artifact HMACs
 artifacttype: "tgz"
 basedir: "/services"
 user: "nobody"
