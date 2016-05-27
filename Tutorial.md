@@ -72,3 +72,75 @@ Sample Application ("sample_app") Status:
     Uploaded Versions:
 $
 ```
+
+`sample_app` is now ready for the normal cycle of deploying and releasing new versions.
+
+## Step Through the Version Life Cycle
+
+To start this cycle, your application should be packaged in a single file. According to the configuration of `sample_app` above, PullDeploy expects `sample_app` artifacts to gzipped TAR archives.
+
+In summary, we want to:
+
+* Upload the current artifact
+* Deploy it to `staging`
+* Release it in `staging`
+* Deploy it to `production`
+* Release it in `production`
+
+The following series of commands are used to achieve this (`status` commands are inserted for expository purposes):
+
+```
+$ pulldeploy upload -app=sample_app -version=1.0.1 sample_app.tar.gz
+$ pulldeploy deploy -app=sample_app -version=1.0.1 -env=staging
+$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "" Prior Version: ""
+  staging:
+    Keep:  5 Current Version: "" Prior Version: ""
+    Deploy History:
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Uploaded Versions:
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: no
+$
+```
+
+Once all the application servers have the code installed, it may be released:
+
+```
+$ pulldeploy release -app=sample_app -version=1.0.1 -env=staging
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "" Prior Version: ""
+  staging:
+    Keep:  5 Current Version: "1.0.1" Prior Version: ""
+    Deploy History:
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Release History:
+      1.0.1 on Fri, 27 May 2016 13:20:19 PDT
+    Uploaded Versions:
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+```
+
+Version 1.0.1 of the application is now running in `staging`. Once satisfied with the operation of the application in `staging`, it can be pushed to `production` as follows:
+
+```
+$ pulldeploy deploy -app=sample_app -version=1.0.1 -env=production
+$ pulldeploy release -app=sample_app -version=1.0.1 -env=production
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "1.0.1" Prior Version: ""
+    Deploy History:
+      1.0.1 on Fri, 27 May 2016 13:22:53 PDT
+    Release History:
+      1.0.1 on Fri, 27 May 2016 13:23:08 PDT
+  staging:
+    Keep:  5 Current Version: "1.0.1" Prior Version: ""
+    Deploy History:
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Release History:
+      1.0.1 on Fri, 27 May 2016 13:20:19 PDT
+    Uploaded Versions:
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+```
