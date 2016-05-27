@@ -53,3 +53,18 @@ For example, specifying a base directory of `/services` for the application `sam
 ```
 
 Additional directories may safely be created inside the application directory. For example, there may be a need to store non-version-specific configuration data; this could go into `/services/sample_app/shared/config`. PullDeploy will not touch such directories or their contents.
+
+### Propagating Repository Updates
+
+Commands issued on the administrative machine update the repository directly.
+
+The daemon on the application servers needs to be aware of repository changes. There are two ways in which the changes can be observed:
+
+* By polling the repository (at a configurable interval)
+* By receiving direct, immediate notifications from [Zookeeper](https://zookeeper.apache.org/)
+
+When polling, nothing happens on the server until the current polling interval expires. At expiry, the repository index is fetched from storage (in Amazon S3) and inspected for changes. If any changes have occurred, relevant ones are put into effect locally.
+
+When using Zookeeper, every command that affects the state of the repository is communicated to the daemons directly and immediately. (For compatibility with polling, only signals are sent, not data.)
+
+The two methods can be combined. In the configuration, a fallback polling interval can be set to back up the Zookeeper method. In the event of Zookeeper downtime, the daemon switches to the non-Zookeeper polling interval to maintain performance.
