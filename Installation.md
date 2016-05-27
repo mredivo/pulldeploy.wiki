@@ -100,7 +100,7 @@ artifacttypes:
 
 Client applications take their name from the name of their configuration file in /etc/pulldeploy.d.
 
-If the following YAML is placed into */etc/pulldeploy.d/sampleapp.yaml*, the client application will be know to PullDeploy as **sampleapp**:
+If the following YAML is placed into */etc/pulldeploy.d/sample_app.yaml*, the client application will be know to PullDeploy as **sample_app**:
 
 ```
 description: "Sample Application"
@@ -114,10 +114,10 @@ scripts:
         cmd: ""
         args:
     postrelease:
-        cmd: "/etc/init.d/sampleapp"
+        cmd: "/etc/init.d/sample_app"
         args: [ "restart" ]
 ```
 
-When this application is deployed, the deployed files will end up under */services/sampleapp/*.
+When this application is deployed, the deployed files will end up under */services/sample_app/*.
 
-**NOTE:** It is important that *sampleapp.yaml* **is the same** on both the administrative machine(s) and the application servers.
+**NOTE:** It is important that *sample_app.yaml* **is the same** on both the administrative machine(s) and the application servers.
