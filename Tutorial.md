@@ -1,4 +1,4 @@
-# Tutorial
+# Using PullDeploy
 
 This tutorial is a step-by-step walk-through of releasing the first two versions of an application.
 
