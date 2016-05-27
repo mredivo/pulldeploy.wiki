@@ -197,7 +197,8 @@ It is often desirable to release a version to a subset of your application fleet
 $ pulldeploy upload -app=sample_app -version=1.0.3 sample_app.tar.gz
 $ pulldeploy deploy -app=sample_app -version=1.0.3 -env=staging
 $ pulldeploy release -app=sample_app -version=1.0.3 -env=staging staging-sample_app-web-02
-$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
   production:
     Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
     Deploy History:
