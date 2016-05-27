@@ -222,5 +222,12 @@ Sample Application ("sample_app") Status:
       1.0.3 on Fri, 27 May 2016 13:48:53 PDT  Released: yes
       1.0.2 on Fri, 27 May 2016 13:28:29 PDT  Released: yes
       1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+
+$ pulldeploy listhosts -app=sample_app -env=staging
+Registered "sample_app" hosts in "staging"
+   Host: "staging-sample_app-web-01" Version: "1.0.2"
+   Host: "staging-sample_app-web-02" Version: "1.0.3"
+2 hosts
 $
+
 ```
