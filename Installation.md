@@ -34,7 +34,7 @@ Like all Go daemons, the daemon should be run under [Daemonize](http://software.
 
 For log rotation, PullDeploy will re-open its log file on receipt of a SIGUSR1 signal.
 
-Because in daemon mode PullDeploy executes commands found in its configuration files, these file must be owned by root, and must be writable only by root. If these conditions are not met, PullDeploy will refuse to execute these commands (rendering it useless).
+Because in daemon mode PullDeploy executes commands found in its configuration files, these files must be owned by root, and must be writable only by root. If these conditions are not met, PullDeploy will refuse to execute the commands (rendering it useless).
 
 There are up to three commands that will be executed in daemon mode for a given client application, corresponding to three lifecycle events:
 
