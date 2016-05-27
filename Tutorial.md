@@ -178,7 +178,7 @@ $ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
 $
 ```
 
-If you have access to a[Zookeeper](https://zookeeper.apache.org/) installation, you can configure PullDeploy to use it. This makes the `listhosts` command available:
+If you have access to a [Zookeeper](https://zookeeper.apache.org/) installation, you can configure PullDeploy to use it. This makes the `listhosts` command available:
 
 ```
 $ pulldeploy listhosts -app=sample_app -env=staging
