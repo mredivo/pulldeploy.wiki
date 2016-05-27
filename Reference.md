@@ -6,9 +6,17 @@
 
 `-h, help [<command>]`
 
+Prints a list of the available commands, or prints the usage of a specific command.
+
 ## version
 
 `-v, version`
+
+Prints the version information compiled into the binary:
+
+```
+PullDeploy Version 0.1.0 built Thu May 26 13:01:34 PDT 2016 on Marcus-Redivos-MacBook-Pro.local by mredivo
+```
 
 ## initrepo
 
