@@ -8,7 +8,7 @@ It is assumed that PullDeploy is already correctly installed and configured on b
 
 The first thing needed is a client application configuration. It must be created, and then installed under `/etc/pulldeploy.d/` on each machine. On the application servers, it is important that the file is owned by root, and is not world writable (PullDeploy will refuse to run commands).
 
-Applications are known to PullDeploy by the name of their client application configuration file. For this tutorial, we will call our apllication `sampleapp`, and store its configuration in `sampleapp.yaml`. It looks like this:
+Applications are known to PullDeploy by the name of their client application configuration file. For this tutorial, we will call our apllication `sample_app`, and store its configuration in `sample_app.yaml`. It looks like this:
 
 ```
 description: "Sample Application"
@@ -22,6 +22,27 @@ scripts:
         cmd: ""
         args:
     postrelease:
-        cmd: "/etc/init.d/sampleapp"
+        cmd: "/etc/init.d/sample_app"
         args: [ "restart" ]
+```
+
+Install this file on each machine as `/etc/pulldeploy.d/sample_app/yaml`.
+
+(This configuration file will normally be installed as part of the application server provisioning process.)
+
+## Initialize the PullDeploy Repository
+
+Before it can be used, the repository index structure must be created. This is done as follows:
+
+```
+$ # Is the configuration installed?
+$ pulldeploy list
+sample_app
+    Description : Sample Application
+    Secret      : 2fe52f3a6b4cff75495c8b1575d6d274
+    BaseDir     : /services
+    User        : nobody
+    Group       : nobody
+$ # Initialize the repository
+$ pulldeploy initrepo -app=sample_app
 ```
