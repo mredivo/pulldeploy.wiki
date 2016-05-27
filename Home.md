@@ -52,6 +52,10 @@ For example, specifying a base directory of `/services` for the application `sam
 /services/sample_app/release/$VERSION
 ```
 
+* The "artifact" directory contains the files retrieved from the repository
+* The "release" directory contains a directory for every version deployed
+* The "current" symlink points to the currently active version
+
 Additional directories may safely be created inside the application directory. For example, there may be a need to store non-version-specific configuration data; this could go into `/services/sample_app/shared/config`. PullDeploy will not touch such directories or their contents.
 
 ### Propagating Repository Updates
