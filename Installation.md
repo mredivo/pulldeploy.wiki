@@ -7,6 +7,8 @@ PullDeploy is installed in two distinct ways:
 
 The administrative machines should use configurations identical to the ones on the respective application servers.
 
+PullDeploy can use [Zookeeper](https://zookeeper.apache.org/) as a synchronizing mechanism, and to report active server information back to the administrative machines. With Zookeeper, daemons receive immediate notification of deploy and release activity; without it, they rely on polling.
+
 ## Installing PullDeploy
 
 Installation is the same on both the application servers and the administrative machines, with the exception that application servers should have an init script to control the daemon.
