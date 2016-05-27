@@ -35,7 +35,7 @@ To achieve this, PullDeploy maintains a repository of versions of the applicatio
 
 Within those constraints, all of the above is configurable. The `pulldeploy.yaml` configuration file has a section for defining artifact types, with the commands required to unpack them. Three flavors of tar (`.tar`, `.tar.gz`, `.tar.bz2`) are supported in the sample configuration.
 
-### Server Filesystem Layout
+### Application Server Filesystem Layout
 
 The application can be unpacked anywhere in the file system (except `/`). The PullDeploy configuration for the application will specify a base directory, in which a directory will be created for the application.
 
