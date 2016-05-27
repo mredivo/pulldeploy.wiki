@@ -43,6 +43,13 @@ sample_app
     BaseDir     : /services
     User        : nobody
     Group       : nobody
+
 $ # Initialize the repository
 $ pulldeploy initrepo -app=sample_app
+
+$ # Inspect it
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
+    Uploaded Versions:
+$
 ```
