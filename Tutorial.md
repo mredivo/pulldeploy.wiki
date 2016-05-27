@@ -53,3 +53,22 @@ Sample Application ("sample_app") Status:
     Uploaded Versions:
 $
 ```
+
+## Define the Operating Environments
+
+PullDeploy supports running different versions of the application on different sets of hosts. These sets are known as "environments".
+
+For our tutorial, we will define two environments, "staging" and "production":
+
+```
+$ pulldeploy addenv -app=sample_app staging production
+
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "" Prior Version: ""
+  staging:
+    Keep:  5 Current Version: "" Prior Version: ""
+    Uploaded Versions:
+$
+```
