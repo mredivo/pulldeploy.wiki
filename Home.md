@@ -39,15 +39,15 @@ Within those constraints, all of the above is configurable. The `pulldeploy.yaml
 
 The application can be unpacked anywhere in the file system (except `/`). The PullDeploy configuration for the application will specify a base directory, in which a directory will be created for the application.
 
-For example, specifying a base directory of `/services` for the application `sampleapp` will result in the following directory structure:
+For example, specifying a base directory of `/services` for the application `sample_app` will result in the following directory structure:
 
 ```
 /services
-/services/sampleapp
-/services/sampleapp/artifact
-/services/sampleapp/current => /services/sampleapp/release/$VERSION
-/services/sampleapp/release
-/services/sampleapp/release/$VERSION
+/services/sample_app
+/services/sample_app/artifact
+/services/sample_app/current => /services/sample_app/release/$VERSION
+/services/sample_app/release
+/services/sample_app/release/$VERSION
 ```
 
-Additional directories may safely be created inside the application directory. For example, there may be a need to store non-version-specific configuration data; this could go into `/services/sampleapp/shared/config`. PullDeploy will not touch such directories or their contents.
+Additional directories may safely be created inside the application directory. For example, there may be a need to store non-version-specific configuration data; this could go into `/services/sample_app/shared/config`. PullDeploy will not touch such directories or their contents.
