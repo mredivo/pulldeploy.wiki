@@ -21,6 +21,21 @@ Only two files need to be installed: the pulldeploy binary, and its configuratio
 |pulldeploy.yaml|root:root|0644|/etc|Non-writable by all but root|
 |pulldeploy.d|root:root|0755|/etc|For client configurations|
 
+### Repository Storage
+
+Repository access can be by various different methods. Currently supported, or under consideration:
+
+* Local file system (only useful for development)
+* Amazon S3
+* scp (under consideration; would make a non-Amazon solution possible)
+
+AWS credentials are installed by exporting them to the environment:
+
+```
+export AWS_ACCESS_KEY_ID=<your_access_key>
+export AWS_SECRET_ACCESS_KEY=<your_secret>
+```
+
 ### Additional for Application Servers
 
 Like all Go daemons, the daemon should be run under [Daemonize](http://software.clapper.org/daemonize/). Sample *daemonize* command line:
