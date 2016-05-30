@@ -8,6 +8,8 @@
 * Install client application configurations into `/etc/polldeploy.d`
 * On application servers, start pulldeploy as a daemon
 
+## Overview
+
 PullDeploy is installed in two distinct ways:
 
 * As a *daemon* on the application servers that use PullDeploy to deploy and release new versions
