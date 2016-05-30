@@ -1,5 +1,13 @@
 # Installation Notes
 
+## Quick Summary
+
+* Install pulldeploy binary into `/usr/bin` or `/usr/local/bin`
+* Install and tailor `/etc/pulldeploy.yaml`
+* Export AWS credentials to the environment as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
+* Install client application configurations into `/etc/polldeploy.d`
+* On application servers, start pulldeploy as a daemon
+
 PullDeploy is installed in two distinct ways:
 
 * As a *daemon* on the application servers that use PullDeploy to deploy and release new versions
