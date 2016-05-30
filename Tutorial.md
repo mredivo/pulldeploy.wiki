@@ -185,8 +185,8 @@ If you have access to a [Zookeeper](https://zookeeper.apache.org/) installation,
 ```
 $ pulldeploy listhosts -app=sample_app -env=staging
 Registered "sample_app" hosts in "staging"
-   Host: "staging-sample_app-web-01" Version: "1.0.2"
-   Host: "staging-sample_app-web-02" Version: "1.0.2"
+   Host: "staging-sample_app-web-01" Version: "1.0.2" Deployed: 1.0.1, 1.0.2
+   Host: "staging-sample_app-web-02" Version: "1.0.2" Deployed: 1.0.1, 1.0.2
 2 hosts
 $
 ```
@@ -227,8 +227,8 @@ Sample Application ("sample_app") Status:
 
 $ pulldeploy listhosts -app=sample_app -env=staging
 Registered "sample_app" hosts in "staging"
-   Host: "staging-sample_app-web-01" Version: "1.0.2"
-   Host: "staging-sample_app-web-02" Version: "1.0.3"
+   Host: "staging-sample_app-web-01" Version: "1.0.2" Deployed: 1.0.1, 1.0.2, 1.0.3
+   Host: "staging-sample_app-web-02" Version: "1.0.3" Deployed: 1.0.1, 1.0.2, 1.0.3
 2 hosts
 $
 ```
@@ -276,8 +276,8 @@ Sample Application ("sample_app") Status:
 
 $ pulldeploy listhosts -app=sample_app -env=staging
 Registered "sample_app" hosts in "staging"
-   Host: "staging-sample_app-web-01" Version: "1.0.2"
-   Host: "staging-sample_app-web-02" Version: "1.0.2"
+   Host: "staging-sample_app-web-01" Version: "1.0.2" Deployed: 1.0.1, 1.0.2, 1.0.3
+   Host: "staging-sample_app-web-02" Version: "1.0.2" Deployed: 1.0.1, 1.0.2, 1.0.3
 2 hosts
 
 $ pulldeploy release -app=sample_app -version=1.0.3 -env=staging
