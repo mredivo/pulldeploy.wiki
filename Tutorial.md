@@ -92,7 +92,8 @@ The following series of commands are used to achieve this (`status` commands are
 ```
 $ pulldeploy upload -app=sample_app -version=1.0.1 sample_app.tar.gz
 $ pulldeploy deploy -app=sample_app -version=1.0.1 -env=staging
-$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
   production:
     Keep:  5 Current Version: "" Prior Version: ""
   staging:
@@ -155,7 +156,8 @@ $ pulldeploy deploy -app=sample_app -version=1.0.2 -env=staging
 $ pulldeploy release -app=sample_app -version=1.0.2 -env=staging
 $ pulldeploy deploy -app=sample_app -version=1.0.2 -env=production
 $ pulldeploy release -app=sample_app -version=1.0.2 -env=production
-$ pulldeploy status -app=sample_appSample Application ("sample_app") Status:
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
   production:
     Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
     Deploy History:
