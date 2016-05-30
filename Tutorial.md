@@ -26,7 +26,7 @@ scripts:
         args: [ "restart" ]
 ```
 
-Install this file on each machine as `/etc/pulldeploy.d/sample_app/yaml`.
+Install this file on each machine as `/etc/pulldeploy.d/sample_app.yaml`.
 
 (This configuration file will normally be installed as part of the application server provisioning process.)
 
