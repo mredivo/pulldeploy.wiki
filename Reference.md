@@ -165,6 +165,28 @@ Sample Application ("sample_app") Status:
 
 `pulldeploy listhosts -app=<app> -env=<env>`
 
+Prints a list of all the hosts monitoring the named environment fo the named application.
+
+Each line of the output shows a hostname, the version of the application it is running, and all the versions deployed to that host and available for release.
+
+Sample output:
+
+```
+$ pulldeploy listhosts -app=sample_app -env=staging
+Registered "sample_app" hosts in "staging"
+   Host: "staging-sample_app-web-01" Version: "1.0.2" Deployed: 1.0.1, 1.0.2
+   Host: "staging-sample_app-web-02" Version: "1.0.2" Deployed: 1.0.1, 1.0.2
+2 hosts
+```
+
 ## daemon
 
 `pulldeploy daemon -env=<env> [-logfile=<logfilename>]`
+
+Monitors the state of the repository and reflects all changes to the local host.
+
+It does this for each application configuration file in `/etc/pulldeploy.d/` that has an environment whose name matches the one given on the command line.
+
+The logfile argument specifies the path to a file to which daemon activity is logged. If not supplied, logging is done to `stdout`.
+
+To support log rotation, on SIGUSR1 the daemon will close the logfile and re-open it.
