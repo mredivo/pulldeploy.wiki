@@ -209,6 +209,8 @@ Registered "sample_app" hosts in "staging"
 2 hosts
 ```
 
+Note: `listshosts` requires [Zookeeper](https://zookeeper.apache.org/).
+
 ## daemon
 
 `pulldeploy daemon -env=<env> [-logfile=<logfilename>]`
