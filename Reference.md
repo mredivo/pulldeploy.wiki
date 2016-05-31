@@ -82,13 +82,23 @@ $PREFIX/$APPNAME/versions/$APPNAME-$VERSION.$EXTENSION.hmac
 
 `pulldeploy enable -app=<app> -version=<version>`
 
+Set the `enabled` state (the default) of an uploaded version.
+
+In the `enabled` state, a version is eligible for release.
+
 ## disable
 
 `pulldeploy disable -app=<app> -version=<version>`
 
+Unset the `enabled` state of an uploaded version.
+
+When disabled, a version cannot be made active by using the `release` command.
+
 ## purge
 
 `pulldeploy purge -app=<app> -version=<version>`
+
+(Not yet implemented.)
 
 ## deploy
 
@@ -102,9 +112,54 @@ $PREFIX/$APPNAME/versions/$APPNAME-$VERSION.$EXTENSION.hmac
 
 `pulldeploy list`
 
+Prints the list of applications configured locally in `/etc/polldeploy.d/`.
+
+Sample output:
+
+```
+$ pulldeploy list
+sample_app
+    Description : Sample Application
+    Secret      : 2fe52f3a6b4cff75495c8b1575d6d274
+    BaseDir     : /var/apps
+    User        : nobody
+    Group       : nobody
+```
+
 ## status
 
 `pulldeploy status -app=<app>`
+
+Prints the status and activity history of the named application.
+
+Sample output:
+```
+$ pulldeploy status -app=sample_app
+Sample Application ("sample_app") Status:
+  production:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
+    Deploy History:
+      1.0.2 on Fri, 27 May 2016 13:29:01 PDT
+      1.0.1 on Fri, 27 May 2016 13:22:53 PDT
+    Release History:
+      1.0.2 on Fri, 27 May 2016 13:29:22 PDT
+      1.0.1 on Fri, 27 May 2016 13:23:08 PDT
+  staging:
+    Keep:  5 Current Version: "1.0.2" Prior Version: "1.0.1"
+    Deploy History:
+      1.0.3 on Fri, 27 May 2016 13:49:04 PDT
+      1.0.2 on Fri, 27 May 2016 13:28:50 PDT
+      1.0.1 on Fri, 27 May 2016 13:17:15 PDT
+    Release History:
+      1.0.2 on Mon, 30 May 2016 11:40:10 PDT
+      1.0.1 on Mon, 30 May 2016 11:39:59 PDT
+      1.0.2 on Fri, 27 May 2016 13:29:14 PDT
+      1.0.1 on Fri, 27 May 2016 13:20:19 PDT
+  Uploaded Versions:
+      1.0.3 on Fri, 27 May 2016 13:48:53 PDT  Released: yes  DISABLED
+      1.0.2 on Fri, 27 May 2016 13:28:29 PDT  Released: yes
+      1.0.1 on Fri, 27 May 2016 13:15:52 PDT  Released: yes
+```
 
 ## listhosts
 
