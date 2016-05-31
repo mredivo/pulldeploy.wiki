@@ -82,7 +82,7 @@ $PREFIX/$APPNAME/versions/$APPNAME-$VERSION.$EXTENSION.hmac
 
 `pulldeploy enable -app=<app> -version=<version>`
 
-Set the `enabled` state (the default) of an uploaded version.
+Sets the `enabled` state (the default) of an uploaded version.
 
 In the `enabled` state, a version is eligible for release.
 
@@ -90,7 +90,7 @@ In the `enabled` state, a version is eligible for release.
 
 `pulldeploy disable -app=<app> -version=<version>`
 
-Unset the `enabled` state of an uploaded version.
+Unsets the `enabled` state of an uploaded version.
 
 When disabled, a version cannot be made active by using the `release` command.
 
@@ -104,9 +104,39 @@ When disabled, a version cannot be made active by using the `release` command.
 
 `pulldeploy deploy -app=<app> -version=<version> -env=<env>`
 
+Causes copying of an artifact to the application servers monitoring the named environment for the named application.
+
+If the artifact requires unpacking, the command specified for its artifact type in `pulldeploy.yaml` is executed to unpack it into the version-specific directory.
+
+If a post-deploy command is specified in the applications's configuration under `/etc/pulldeploy.d/`, that command will be executed.
+
+Note: If the daemon is running as root, the related configuration files must be writable only by root for command execution to proceed.
+
+The directory structure for deployed applications is as follows:
+
+```
+$BASEDIR/$APPNAME/artifact/$APPNAME-$VERSION.$EXTENSION
+$BASEDIR/$APPNAME/artifact/$APPNAME-$VERSION.$EXTENSION.hmac
+$BASEDIR/$APPNAME/release/$VERSION/ (unpacked files)
+```
+
 ## release
 
 `pulldeploy release -app=<app> -version=<version> -env=<env> [host1, host2, ...]`
+
+Note: If the daemon is running as root, the related configuration file must be writable only by root for command execution to proceed.
+
+Causes creation of a symbolic link named `current` to point to the directory where the version was deployed.
+
+If a post-release command is specified in the applications's configuration under `/etc/pulldeploy.d/`, that command will be executed. This will normally be a command that stops the application and restarts it.
+
+The directory structure for released applications is as follows:
+
+```
+$BASEDIR/$APPNAME/artifact
+$BASEDIR/$APPNAME/current -> $BASEDIR/$APPNAME/release/$VERSION
+$BASEDIR/$APPNAME/release/$VERSION (unpacked files)
+```
 
 ## list
 
