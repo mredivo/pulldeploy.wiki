@@ -6,7 +6,7 @@ Pulldeploy manages a repository of single-artifact application deployment packag
 deploys and releases those packages on their target hosts.
 
 * For a general description of how to use PullDeploy, see the [[Tutorial|Tutorial]].
-* For a description of what each PullDeploy command does, see the [[Reference|Reference]].
+* For a description of what each PullDeploy command does, see the [[Command Reference|Command Reference]].
 * For installing, see the [[Installation Notes|Installation]].
 * For source code documentation, see the [GoDoc Documentation](https://godoc.org/github.com/mredivo/pulldeploy).
 
