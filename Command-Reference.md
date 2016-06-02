@@ -1,4 +1,4 @@
-# PullDeploy Command Reference
+# PullDeploy Commands
 
 ## help
 
