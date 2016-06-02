@@ -69,11 +69,19 @@ There are up to three commands that will be executed in daemon mode for a given 
 |Post-Deploy|Custom actions after Extract|Client configuration|
 |Post-Release|Custom actions after Release (app restart)|Client configuration|
 
-See below for how to specify the commands that are executed.
+See below for how to specify the commands that are executed, and also see the [[Configuration Reference|Configuration Reference]].
+
+### Running as non-root
+
+The PullDeploy daemon normally runs as root, but can run as a non-root user. The differences:
+
+* Deployed file ownership information is ignored, and no ownership changes are attempted
+* Ownership and writability of configuration files is not checked
+* Some means of letting a non-privileged user restart applications must be provided
 
 ## Configuring PullDeploy
 
-Below is an annotated example */etc/pulldeploy.yaml*. For more information on the meanings of these values, see Principles of Operation.
+Below is an annotated example **/etc/pulldeploy.yaml**:
 
 ```
 # PullDeploy Configuration file
@@ -105,17 +113,17 @@ artifacttypes:
         extension: "tar"
         extract:
             cmd: "/bin/tar"
-            args: [ "xf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+            args: [ "xpf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     tgz:
         extension: "tar.gz"
         extract:
             cmd: "/bin/tar"
-            args: [ "zxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+            args: [ "zxpf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     tbz2:
         extension: "tar.bz2"
         extract:
             cmd: "/bin/tar"
-            args: [ "jxf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
+            args: [ "jxpf", "#ARTIFACTPATH#", "-C", "#VERSIONDIR#" ]
     rpm:
         extension: "rpm"
         extract:
@@ -123,11 +131,13 @@ artifacttypes:
             args:
 ```
 
+See also: [[Configuration Reference|Configuration Reference]]
+
 ## Configuring Client Applications
 
 Client applications take their name from the name of their configuration file in /etc/pulldeploy.d.
 
-If the following YAML is placed into */etc/pulldeploy.d/sample_app.yaml*, the client application will be know to PullDeploy as **sample_app**:
+If the following YAML is placed into **/etc/pulldeploy.d/sample_app.yaml**, the client application will be know to PullDeploy as **sample_app**:
 
 ```
 description: "Sample Application"
@@ -148,3 +158,5 @@ scripts:
 When this application is deployed, the deployed files will end up under */services/sample_app/*.
 
 **NOTE:** It is important that *sample_app.yaml* **is the same** on both the administrative machine(s) and the application servers.
+
+See also: [[Configuration Reference|Configuration Reference]]
