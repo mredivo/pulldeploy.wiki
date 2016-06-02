@@ -93,14 +93,57 @@ Where to find the repository. Each storage type has its own settings, all mandat
 
 Each `/etc/pulldeploy.d/<application_name>.yaml` is a configuration file that describes a client application.
 
+Note: The base name of this file determines the value of the `-app=<appname>` argument to PullDeploy.
+
 ## artifacttype
+
+How to unpack the artifact when it is fetched to the application server.
+
+The value specified here must be specified as a subkey under `artifacttypes` in `pulldeploy.yaml`. See above for details, and see your own `/etc/pulldeploy.yaml` for the supported values at your site.
 
 ## basedir
 
+Where to set up the directory tree for the deployed application.
+
+The value specified here should not include the name of the client application. For example, specifying `basedir: "/services"` in `sample_app.yaml` would result in the following directory structure:
+
+```
+/services
+/services/sample_app
+/services/sample_app/artifact
+/services/sample_app/current => /services/sample_app/release/$VERSION
+/services/sample_app/release
+/services/sample_app/release/$VERSION
+```
+
 ## description
+
+A brief description that is printed by the `list` command.
 
 ## scripts
 
+How to prepare the application for execution, and how to restart it.
+
+There are two supported scripts, `postdeploy` and `postrelease`. They are specified in the same way as `extract` is specified in `pulldeploy.yaml`, and take the same substitutions.
+
+Example:
+
+```
+scripts:
+    postrelease:
+        cmd: "/etc/init.d/sample_app"
+        args:
+            - "restart"
+```
+
 ## secret
 
+A string of characters used as a secret for generating a hashed message authentication code (HMAC) that is uploaded along with the artifact.
+
+It is important that the secret is shared by the machine performing artifact uploads and the machines running the PullDeploy daemon for this application. The daemon will recalculate the HMAC for the fetched artifact, and will refuse to unpack it if the HMAC doesn't match the uploaded one.
+
 ## user, group
+
+The user that should own the application files on the server.
+
+Note: Currently, `group` is ignored; the group ID from the specified user will be used.
